@@ -4,15 +4,15 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
-    <title>Sign in · Quire</title>
-    <link rel="icon" href="/favicon.ico?v=2" sizes="any" />
-    <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml" />
-    <link rel="icon" href="/favicon-32.png?v=2" sizes="32x32" type="image/png" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2" />
+    <title>Sign in · Cuartilla</title>
+    <link rel="icon" href="/favicon.ico?v=3" sizes="any" />
+    <link rel="icon" href="/favicon.svg?v=3" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png?v=3" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3" />
     <link rel="stylesheet" href="/styles.css" />
     <script>
       try {
-        var t = (JSON.parse(localStorage.getItem('quire:prefs') || '{}').theme) || 'system';
+        var t = (JSON.parse(localStorage.getItem('cuartilla:prefs') || '{}').theme) || 'system';
         var dark = t === 'dark' || (t === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
         document.documentElement.dataset.theme = dark ? 'dark' : 'light';
       } catch (e) {}
@@ -21,7 +21,7 @@
   <body>
     <main class="login">
       <form class="login-card" id="form">
-        <div class="brand"><img src="/favicon.svg" alt="" width="28" height="28" /><span>Quire</span></div>
+        <div class="brand"><img src="/favicon.svg" alt="" width="28" height="28" /><span>Cuartilla</span></div>
         <p class="muted">This editor is password protected.</p>
         <label class="field">
           <span>Password</span>

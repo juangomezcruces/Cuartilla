@@ -23,7 +23,7 @@ export function cleanRelPath(input) {
     if (!part || part === '.' || part === '..') throw new HttpError(400, 'Invalid path');
     if (/[<>:"|?*\x00-\x1f]/.test(part)) throw new HttpError(400, `Invalid character in "${part}"`);
   }
-  if (parts[0] === '.quire') throw new HttpError(400, 'Reserved path');
+  if (parts[0] === '.cuartilla') throw new HttpError(400, 'Reserved path');
   return parts.join('/');
 }
 

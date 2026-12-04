@@ -73,7 +73,7 @@ export function texPath() {
 }
 
 export const INSTALL_HELP =
-  'LaTeX was not found on this computer, so Quire cannot compile. Either run Quire with Docker ' +
+  'LaTeX was not found on this computer, so Cuartilla cannot compile. Either run Cuartilla with Docker ' +
   '("docker compose up -d --build", which includes LaTeX), or install a TeX distribution: ' +
   'MacTeX on macOS (https://tug.org/mactex/), MiKTeX or TeX Live on Windows (https://miktex.org/), ' +
   'or TeX Live on Linux (e.g. "sudo apt install texlive-full latexmk"). Then press Recompile. ' +

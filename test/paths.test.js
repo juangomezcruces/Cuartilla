@@ -10,7 +10,7 @@ test('accepts normal relative paths', () => {
 });
 
 test('rejects traversal and odd paths', () => {
-  for (const bad of ['', '..', '../x', 'a/../../b', 'a//b', './a', 'a\0b', 'a:b', '.quire/x', 'x'.repeat(600)]) {
+  for (const bad of ['', '..', '../x', 'a/../../b', 'a//b', './a', 'a\0b', 'a:b', '.cuartilla/x', 'x'.repeat(600)]) {
     assert.throws(() => cleanRelPath(bad), undefined, `should reject ${JSON.stringify(bad)}`);
   }
 });

@@ -2,11 +2,11 @@
 import crypto from 'node:crypto';
 import { config } from './config.js';
 
-const COOKIE = 'quire_session';
+const COOKIE = 'cuartilla_session';
 const MAX_AGE_S = 60 * 60 * 24 * 30;
 
 const secret = () =>
-  config.sessionSecret || crypto.createHash('sha256').update(`quire:${config.password}`).digest('hex');
+  config.sessionSecret || crypto.createHash('sha256').update(`cuartilla:${config.password}`).digest('hex');
 
 function sign(value) {
   return crypto.createHmac('sha256', secret()).update(value).digest('base64url');

@@ -147,7 +147,7 @@ export class FileTree {
           this.showMenu(node, { x: e.clientX, y: e.clientY });
         },
         ondragstart: (e) => {
-          e.dataTransfer.setData('application/x-quire-path', node.path);
+          e.dataTransfer.setData('application/x-cuartilla-path', node.path);
           e.dataTransfer.effectAllowed = 'move';
         },
       },
@@ -202,7 +202,7 @@ export class FileTree {
   bindDrop(el, dir) {
     el.addEventListener('dragover', (e) => {
       const types = [...e.dataTransfer.types];
-      if (!types.includes('Files') && !types.includes('application/x-quire-path')) return;
+      if (!types.includes('Files') && !types.includes('application/x-cuartilla-path')) return;
       e.preventDefault();
       e.stopPropagation();
       e.dataTransfer.dropEffect = types.includes('Files') ? 'copy' : 'move';
@@ -211,7 +211,7 @@ export class FileTree {
     el.addEventListener('dragleave', () => el.classList.remove('drop-target'));
     el.addEventListener('drop', (e) => {
       el.classList.remove('drop-target');
-      const moved = e.dataTransfer.getData('application/x-quire-path');
+      const moved = e.dataTransfer.getData('application/x-cuartilla-path');
       if (moved) {
         e.preventDefault();
         e.stopPropagation();

@@ -10,7 +10,7 @@ import { extractTitle } from './title.js';
 
 const compileRoot = (id) => path.join(config.dataDir, 'compiles', id);
 const outputRoot = (id) => path.join(config.dataDir, 'output', id);
-const MANIFEST = '.quire-manifest.json';
+const MANIFEST = '.cuartilla-manifest.json';
 
 const ENGINE_FLAG = { pdflatex: '-pdf', xelatex: '-pdfxe', lualatex: '-pdflua' };
 

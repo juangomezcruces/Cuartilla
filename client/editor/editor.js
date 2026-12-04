@@ -24,7 +24,7 @@ export async function openEditor(root, id, session) {
     );
     return { destroy() {} };
   }
-  document.title = `${project.name} · Quire`;
+  document.title = `${project.name} · Cuartilla`;
 
   // ---------------------------------------------------------------- state
   const docs = new Map(); // path -> { state, saved: string, timer, saving: Promise|null, error }
@@ -62,7 +62,7 @@ export async function openEditor(root, id, session) {
     'header',
     { class: 'topbar editor-topbar' },
     h('a', { class: 'icon-btn', href: '#/', title: 'All projects', 'aria-label': 'All projects' }, icon('back')),
-    h('a', { class: 'brand compact', href: '#/' }, h('img', { src: '/favicon.svg', alt: 'Quire', width: 20, height: 20 })),
+    h('a', { class: 'brand compact', href: '#/' }, h('img', { src: '/favicon.svg', alt: 'Cuartilla', width: 20, height: 20 })),
     nameBtn,
     saveStatus,
     h('div', { class: 'spacer' }),
@@ -664,7 +664,7 @@ export async function openEditor(root, id, session) {
     try {
       project = { ...project, ...(await api.updateProject(id, { name })) };
       nameBtn.textContent = project.name;
-      document.title = `${project.name} · Quire`;
+      document.title = `${project.name} · Cuartilla`;
     } catch (err) {
       toast(err.message, 'error');
     }

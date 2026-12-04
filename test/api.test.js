@@ -5,7 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 
-const dataDir = await fs.mkdtemp(path.join(os.tmpdir(), 'quire-test-'));
+const dataDir = await fs.mkdtemp(path.join(os.tmpdir(), 'cuartilla-test-'));
 process.env.DATA_DIR = dataDir;
 const { createApp } = await import('../server/app.js');
 

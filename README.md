@@ -1,8 +1,10 @@
-# Quire
+# Cuartilla
+
+*Cuartilla* is Spanish for a sheet of writing paper.
 
 **A free, self-hosted LaTeX editor with live PDF preview.** Write in your browser, compile with a real TeX Live, see errors next to your source, and jump between the code and the PDF. You run it on your own laptop, home server or VPS with one Docker command.
 
-![Quire editor: file tree, LaTeX source and compiled PDF side by side](docs/screenshot.png)
+![Cuartilla editor: file tree, LaTeX source and compiled PDF side by side](docs/screenshot.png)
 
 ## Features
 
@@ -18,19 +20,19 @@
 - **Optional password protection**, compile time limits, and sandboxing that stops documents from reading files outside their project.
 - Works on phones too (editor and PDF become tabs).
 
-<img src="docs/mobile.png" alt="Quire on a phone: dashboard, editor and PDF" width="600" />
+<img src="docs/mobile.png" alt="Cuartilla on a phone: dashboard, editor and PDF" width="600" />
 
 ## Quick start (Docker)
 
 You need [Docker](https://docs.docker.com/get-docker/).
 
 ```bash
-git clone https://github.com/juangomezcruces/Quire.git quire
-cd quire
+git clone https://github.com/juangomezcruces/Cuartilla.git cuartilla
+cd cuartilla
 docker compose up -d --build
 ```
 
-Open <http://localhost:3000>. The first build downloads TeX Live (about 1.5 GB), so it takes a few minutes. Your projects are stored in the `quire-data` Docker volume.
+Open <http://localhost:3000>. The first build downloads TeX Live (about 1.5 GB), so it takes a few minutes. Your projects are stored in the `cuartilla-data` Docker volume.
 
 To require a password, put it in a `.env` file next to `docker-compose.yml` and restart:
 
@@ -55,7 +57,7 @@ Requirements: Node.js 20 or newer, and a TeX distribution that provides `latexmk
 - **Windows**: [MiKTeX](https://miktex.org/) or [TeX Live](https://tug.org/texlive/). MiKTeX's `latexmk` also needs Perl ([Strawberry Perl](https://strawberryperl.com/)); TeX Live includes it.
 - **Linux**: `sudo apt install texlive-full latexmk` (or a smaller set of `texlive-*` packages).
 
-Quire looks for LaTeX on your `PATH` and in the usual install folders (`/Library/TeX/texbin`, `/usr/local/texlive/<year>/bin/…`, `C:\texlive\<year>\bin\windows`, MiKTeX's folder). The startup log says which `latexmk` it found. If yours is somewhere else, set `TEX_BIN` to that folder.
+Cuartilla looks for LaTeX on your `PATH` and in the usual install folders (`/Library/TeX/texbin`, `/usr/local/texlive/<year>/bin/…`, `C:\texlive\<year>\bin\windows`, MiKTeX's folder). The startup log says which `latexmk` it found. If yours is somewhere else, set `TEX_BIN` to that folder.
 
 ```bash
 npm install
@@ -79,7 +81,7 @@ All settings are environment variables.
 | `COMPILE_TIMEOUT`    | `120`    | Seconds before a compile is stopped.                                                                           |
 | `MAX_UPLOAD_MB`      | `50`     | Largest file that can be uploaded.                                                                             |
 | `ALLOW_SHELL_ESCAPE` | `false`  | Enables `\write18` (needed by `minted`, some `tikz` externalisation) and project `.latexmkrc` files. **Only for trusted users**: it lets documents run commands on the server. |
-| `TEX_BIN`            | *(auto)* | Folder containing `latexmk`, if Quire can't find your TeX installation by itself (not needed with Docker). |
+| `TEX_BIN`            | *(auto)* | Folder containing `latexmk`, if Cuartilla can't find your TeX installation by itself (not needed with Docker). |
 | `TRUST_PROXY`        | `false`  | Set to `true` behind a reverse proxy (nginx, Caddy, Traefik) so HTTPS and client IPs are detected correctly.   |
 
 ### Putting it on the internet
@@ -122,7 +124,7 @@ SyncTeX clicks      ◄─► synctex view/edit
 
 ### Security model
 
-Quire is built for one person or a small group of trusted people. Out of the box:
+Cuartilla is built for one person or a small group of trusted people. Out of the box:
 
 - `\write18` (shell escape) is off, and project `.latexmkrc` files are ignored (`-norc`), because both can run arbitrary commands.
 - TeX runs with `openin_any=p` and `openout_any=p`, so documents cannot read or write files outside their own project (for example `\input{/etc/passwd}` fails).
@@ -138,7 +140,7 @@ Real-time collaborative editing (Yjs), per-user accounts, version history, comme
 
 ## About the name
 
-Quire is an independent open-source project. It is not affiliated with or endorsed by Overleaf. If you specifically want Overleaf's own open-source edition, see [overleaf/overleaf](https://github.com/overleaf/overleaf). Quire aims to be much smaller and simpler to run.
+Cuartilla is an independent open-source project. It is not affiliated with or endorsed by Overleaf. If you specifically want Overleaf's own open-source edition, see [overleaf/overleaf](https://github.com/overleaf/overleaf). Cuartilla aims to be much smaller and simpler to run.
 
 ## License
 

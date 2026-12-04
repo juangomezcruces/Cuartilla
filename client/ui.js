@@ -267,7 +267,7 @@ export function formatBytes(n) {
 }
 
 // ---------- persisted preferences ----------
-const PREFS_KEY = 'quire:prefs';
+const PREFS_KEY = 'cuartilla:prefs';
 const DEFAULT_PREFS = { theme: 'system', fontSize: 14, keymap: 'default', wrap: true, spellcheck: false, autoCompile: false };
 export const prefs = (() => {
   let v = { ...DEFAULT_PREFS };

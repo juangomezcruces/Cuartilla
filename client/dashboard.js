@@ -2,7 +2,7 @@ import { api } from './api.js';
 import { h, icon, button, iconButton, toast, dialog, prompt, confirm, menu, timeAgo, prefs, applyTheme } from './ui.js';
 
 export async function renderDashboard(root, session) {
-  document.title = 'Projects · Quire';
+  document.title = 'Projects · Cuartilla';
   let projects = [];
   let filter = '';
 
@@ -222,7 +222,7 @@ export async function renderDashboard(root, session) {
       h(
         'header',
         { class: 'topbar' },
-        h('a', { class: 'brand', href: '#/' }, h('img', { src: '/favicon.svg', alt: '', width: 22, height: 22 }), h('span', {}, 'Quire')),
+        h('a', { class: 'brand', href: '#/' }, h('img', { src: '/favicon.svg', alt: '', width: 22, height: 22 }), h('span', {}, 'Cuartilla')),
         h('div', { class: 'spacer' }),
         themeBtn,
         session.authEnabled

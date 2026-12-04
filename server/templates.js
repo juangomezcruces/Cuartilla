@@ -20,7 +20,7 @@ A short summary of the article goes here.
 \\end{abstract}
 
 \\section{Introduction}
-Welcome to Quire. Edit this file and press \\textbf{Ctrl+Enter} (or \\textbf{Cmd+Enter}) to recompile.
+Welcome to Cuartilla. Edit this file and press \\textbf{Ctrl+Enter} (or \\textbf{Cmd+Enter}) to recompile.
 
 \\section{Some Mathematics}
 The Gaussian integral is
