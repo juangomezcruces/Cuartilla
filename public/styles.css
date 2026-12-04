@@ -2,86 +2,87 @@
 
 :root {
   --font-ui: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif;
   --font-mono: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
 
-  --bg: #f4f2ed;
-  --surface: #fbfaf7;
+  --bg: #eceef3;
+  --surface: #f6f7fa;
   --surface-raised: #ffffff;
-  --surface-sunken: #ebe8e1;
-  --border: #dedad1;
-  --border-strong: #c7c2b6;
-  --text: #1e1f1c;
-  --text-muted: #5f625b;
-  --text-faint: #8c8f86;
-  --accent: #1d6b52;
-  --accent-hover: #175a45;
-  --accent-soft: #dcebe4;
+  --surface-sunken: #e2e5ed;
+  --border: #d5d9e3;
+  --border-strong: #b9bfcd;
+  --text: #1a1c2b;
+  --text-muted: #555a6e;
+  --text-faint: #858a9c;
+  --accent: #3438a0;
+  --accent-hover: #2a2d86;
+  --accent-soft: #e2e3f5;
   --on-accent: #ffffff;
   --danger: #b4322b;
   --danger-soft: #f7e1de;
   --warning: #a86a00;
   --warning-soft: #f6ead3;
-  --info: #3d5f8f;
-  --info-soft: #e1e8f2;
+  --info: #1d6a86;
+  --info-soft: #dcedf2;
   --input-bg: #ffffff;
-  --pdf-bg: #d9d6cf;
-  --shadow-sm: 0 1px 2px rgb(30 31 28 / 0.06);
-  --shadow-md: 0 6px 20px rgb(30 31 28 / 0.12), 0 1px 3px rgb(30 31 28 / 0.08);
+  --pdf-bg: #d3d7e1;
+  --shadow-sm: 0 1px 2px rgb(26 28 43 / 0.06);
+  --shadow-md: 0 6px 20px rgb(26 28 43 / 0.12), 0 1px 3px rgb(26 28 43 / 0.08);
   --radius: 8px;
 
-  --editor-bg: #fffefb;
-  --editor-gutter: #f7f5f0;
-  --editor-active-line: rgb(29 107 82 / 0.06);
-  --editor-selection: rgb(29 107 82 / 0.18);
+  --editor-bg: #fdfdfe;
+  --editor-gutter: #f3f4f8;
+  --editor-active-line: rgb(52 56 160 / 0.05);
+  --editor-selection: rgb(52 56 160 / 0.17);
   --editor-match: rgb(168 106 0 / 0.16);
-  --syn-command: #1d5f9e;
-  --syn-keyword: #8a2c7a;
-  --syn-comment: #8a8d84;
-  --syn-bracket: #6b6e66;
-  --syn-atom: #a14d00;
-  --syn-number: #0b7a6a;
-  --syn-math: #a14d00;
+  --syn-command: #3438a0;
+  --syn-keyword: #a3306a;
+  --syn-comment: #858a9c;
+  --syn-bracket: #676c80;
+  --syn-atom: #b34a1e;
+  --syn-number: #1d6a86;
+  --syn-math: #b34a1e;
   --syn-error: #b4322b;
 
   color-scheme: light;
 }
 
 [data-theme='dark'] {
-  --bg: #161816;
-  --surface: #1c1f1d;
-  --surface-raised: #242826;
-  --surface-sunken: #121412;
-  --border: #2f3431;
-  --border-strong: #434a45;
-  --text: #e6e7e3;
-  --text-muted: #a3a8a1;
-  --text-faint: #737a73;
-  --accent: #4bb38c;
-  --accent-hover: #63c59f;
-  --accent-soft: #1f3a2f;
-  --on-accent: #0d1f17;
+  --bg: #12141c;
+  --surface: #171a24;
+  --surface-raised: #1f2331;
+  --surface-sunken: #0e1017;
+  --border: #2a2f3f;
+  --border-strong: #3e4458;
+  --text: #e5e7f0;
+  --text-muted: #a2a7ba;
+  --text-faint: #6f7589;
+  --accent: #9ea6ff;
+  --accent-hover: #b6bcff;
+  --accent-soft: #272c52;
+  --on-accent: #12153a;
   --danger: #ef7a70;
   --danger-soft: #3b1f1c;
   --warning: #e0a83a;
   --warning-soft: #3a2f17;
-  --info: #8fb0e0;
-  --info-soft: #1e2a3b;
-  --input-bg: #151715;
-  --pdf-bg: #0f110f;
+  --info: #7cc6dc;
+  --info-soft: #17303a;
+  --input-bg: #11131b;
+  --pdf-bg: #0b0d13;
   --shadow-md: 0 8px 24px rgb(0 0 0 / 0.45), 0 1px 3px rgb(0 0 0 / 0.4);
 
-  --editor-bg: #191b19;
-  --editor-gutter: #1c1f1d;
+  --editor-bg: #151821;
+  --editor-gutter: #171a24;
   --editor-active-line: rgb(255 255 255 / 0.035);
-  --editor-selection: rgb(75 179 140 / 0.25);
+  --editor-selection: rgb(158 166 255 / 0.24);
   --editor-match: rgb(224 168 58 / 0.18);
-  --syn-command: #7fb4ea;
-  --syn-keyword: #d79bd0;
-  --syn-comment: #6f776f;
-  --syn-bracket: #9ba19a;
-  --syn-atom: #e8a865;
-  --syn-number: #6fcfbd;
-  --syn-math: #e8a865;
+  --syn-command: #a9b0ff;
+  --syn-keyword: #f09cc4;
+  --syn-comment: #6f7589;
+  --syn-bracket: #9aa0b4;
+  --syn-atom: #ff9b73;
+  --syn-number: #7cc6dc;
+  --syn-math: #ff9b73;
   --syn-error: #ef7a70;
 
   color-scheme: dark;
@@ -312,9 +313,10 @@ kbd {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-weight: 700;
-  font-size: 16px;
-  letter-spacing: -0.01em;
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 18px;
+  letter-spacing: 0.01em;
   color: var(--text);
   text-decoration: none;
 }
@@ -397,8 +399,10 @@ kbd {
 }
 .dash-head h1 {
   margin: 0;
-  font-size: 26px;
-  letter-spacing: -0.02em;
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 28px;
+  letter-spacing: -0.01em;
 }
 .search {
   width: 220px;
@@ -532,7 +536,7 @@ table.projects tbody tr:hover {
   width: min(640px, calc(100vw - 32px));
 }
 .dialog::backdrop {
-  background: rgb(10 12 10 / 0.45);
+  background: rgb(14 16 28 / 0.5);
 }
 .dialog form {
   padding: 20px;

@@ -8,6 +8,7 @@ import * as compiler from './compiler.js';
 import { TEMPLATES } from './templates.js';
 import { HttpError, cleanRelPath, isTextFile, resolveInside } from './paths.js';
 import { authEnabled, isAuthed, login, logout, requireAuth } from './auth.js';
+import { contentDisposition, pdfFileName } from './title.js';
 
 export async function createApp() {
   await projects.init();
@@ -41,7 +42,7 @@ export async function createApp() {
   app.post('/api/logout', logout);
   app.get('/healthz', (_req, res) => res.json({ ok: true }));
   app.get('/login.html', (_req, res) => res.sendFile(path.join(config.publicDir, 'login.html')));
-  for (const f of ['styles.css', 'favicon.svg']) {
+  for (const f of ['styles.css', 'favicon.svg', 'favicon.ico', 'favicon-32.png', 'apple-touch-icon.png']) {
     app.get(`/${f}`, (_req, res) => res.sendFile(path.join(config.publicDir, f)));
   }
 
@@ -177,9 +178,8 @@ export async function createApp() {
     res.setHeader('Cache-Control', 'no-store');
     if (req.params.name === 'pdf') {
       res.type('application/pdf');
-      const safe = meta.name.replace(/[^\w\- ]+/g, '').trim() || 'output';
-      const disp = req.query.download ? 'attachment' : 'inline';
-      res.setHeader('Content-Disposition', `${disp}; filename="${safe}.pdf"`);
+      const name = pdfFileName((await compiler.lastResult(id))?.title, meta.name);
+      res.setHeader('Content-Disposition', contentDisposition(req.query.download ? 'attachment' : 'inline', `${name}.pdf`));
     } else {
       res.type('text/plain; charset=utf-8');
     }

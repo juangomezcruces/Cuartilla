@@ -6,6 +6,7 @@ import { filesDir, getMeta } from './projects.js';
 import { parseLog, parseBlg } from './logParser.js';
 import { HttpError } from './paths.js';
 import { findTool, texPath, INSTALL_HELP } from './tex.js';
+import { extractTitle } from './title.js';
 
 const compileRoot = (id) => path.join(config.dataDir, 'compiles', id);
 const outputRoot = (id) => path.join(config.dataDir, 'output', id);
@@ -196,6 +197,8 @@ export async function compile(id, { clean = false } = {}) {
       duration,
       engine: meta.engine,
       mainFile: mainRel,
+      // The PDF is downloaded under the document's title, as it was when compiled.
+      title: extractTitle(await fs.readFile(mainFull, 'utf8').catch(() => '')),
       pdf: Boolean(freshPdf),
       builtAt: new Date().toISOString(),
       entries,
