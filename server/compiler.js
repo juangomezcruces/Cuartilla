@@ -5,6 +5,7 @@ import { config } from './config.js';
 import { filesDir, getMeta } from './projects.js';
 import { parseLog, parseBlg } from './logParser.js';
 import { HttpError } from './paths.js';
+import { findTool, texPath, INSTALL_HELP } from './tex.js';
 
 const compileRoot = (id) => path.join(config.dataDir, 'compiles', id);
 const outputRoot = (id) => path.join(config.dataDir, 'output', id);
@@ -122,7 +123,15 @@ export async function compile(id, { clean = false } = {}) {
     args.push(path.posix.basename(mainRel));
 
     const env = {
-      PATH: process.env.PATH,
+      // Windows programs (MiKTeX in particular) need a few system variables to start.
+      ...(process.platform === 'win32'
+        ? Object.fromEntries(
+            ['SystemRoot', 'SystemDrive', 'TEMP', 'TMP', 'USERPROFILE', 'LOCALAPPDATA', 'APPDATA', 'PATHEXT', 'ComSpec', 'ProgramData']
+              .filter((k) => process.env[k])
+              .map((k) => [k, process.env[k]]),
+          )
+        : {}),
+      PATH: texPath(),
       HOME: work,
       LANG: 'C.UTF-8',
       max_print_line: '10000',
@@ -137,8 +146,11 @@ export async function compile(id, { clean = false } = {}) {
     };
     for (const k of Object.keys(env)) if (env[k] === undefined) delete env[k];
 
+    const latexmk = findTool('latexmk');
+    if (!latexmk) return missingTex(id, meta);
+
     const started = Date.now();
-    const result = await run('latexmk', args, { cwd: jobDir, env, timeoutMs: config.compileTimeoutMs });
+    const result = await run(latexmk, args, { cwd: jobDir, env, timeoutMs: config.compileTimeoutMs });
     const duration = Date.now() - started;
 
     const pdfPath = path.join(jobDir, `${base}.pdf`);
@@ -198,6 +210,24 @@ export async function compile(id, { clean = false } = {}) {
   });
 }
 
+async function missingTex(id, meta) {
+  const summary = {
+    status: 'failure',
+    duration: 0,
+    engine: meta.engine,
+    mainFile: meta.mainFile,
+    pdf: false,
+    builtAt: new Date().toISOString(),
+    entries: [{ level: 'error', file: null, line: null, message: 'LaTeX is not installed (latexmk was not found).', context: INSTALL_HELP }],
+    counts: { errors: 1, warnings: 0, typesetting: 0 },
+  };
+  const out = outputRoot(id);
+  await fs.rm(out, { recursive: true, force: true });
+  await fs.mkdir(out, { recursive: true });
+  await fs.writeFile(path.join(out, 'result.json'), JSON.stringify(summary));
+  return summary;
+}
+
 export async function lastResult(id) {
   try {
     return JSON.parse(await fs.readFile(path.join(outputRoot(id), 'result.json'), 'utf8'));
@@ -243,9 +273,11 @@ export async function syncFromCode(id, file, line, column = 0) {
   const input = path.join(work, file);
   // Not every line produces output (blank lines, comments, errors), so walk back a little.
   for (let l = line; l >= Math.max(1, line - 20); l--) {
-    const res = await run('synctex', ['view', '-i', `${l}:${l === line ? column : 0}:${input}`, '-o', pdf], {
+    const synctex = findTool('synctex');
+    if (!synctex) return [];
+    const res = await run(synctex, ['view', '-i', `${l}:${l === line ? column : 0}:${input}`, '-o', pdf], {
       cwd: work,
-      env: { PATH: process.env.PATH },
+      env: { PATH: texPath() },
       timeoutMs: 10000,
     });
     const boxes = parseSynctex(res.output)
@@ -266,9 +298,11 @@ export async function syncFromCode(id, file, line, column = 0) {
 export async function syncFromPdf(id, page, x, y) {
   const work = compileRoot(id);
   const pdf = path.join(outputRoot(id), 'output.pdf');
-  const res = await run('synctex', ['edit', '-o', `${page}:${x}:${y}:${pdf}`], {
+  const synctex = findTool('synctex');
+  if (!synctex) return null;
+  const res = await run(synctex, ['edit', '-o', `${page}:${x}:${y}:${pdf}`], {
     cwd: work,
-    env: { PATH: process.env.PATH },
+    env: { PATH: texPath() },
     timeoutMs: 10000,
   });
   const rec = parseSynctex(res.output).find((r) => r.Input);

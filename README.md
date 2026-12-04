@@ -49,7 +49,13 @@ docker compose build --build-arg TEXLIVE=full && docker compose up -d
 
 ## Running without Docker
 
-Requirements: Node.js 20 or newer, and a TeX distribution that provides `latexmk` and `synctex` (TeX Live, MacTeX or MiKTeX).
+Requirements: Node.js 20 or newer, and a TeX distribution that provides `latexmk` and `synctex`:
+
+- **macOS**: [MacTeX](https://tug.org/mactex/) (or `brew install --cask mactex-no-gui`).
+- **Windows**: [MiKTeX](https://miktex.org/) or [TeX Live](https://tug.org/texlive/). MiKTeX's `latexmk` also needs Perl ([Strawberry Perl](https://strawberryperl.com/)); TeX Live includes it.
+- **Linux**: `sudo apt install texlive-full latexmk` (or a smaller set of `texlive-*` packages).
+
+Quire looks for LaTeX on your `PATH` and in the usual install folders (`/Library/TeX/texbin`, `/usr/local/texlive/<year>/bin/…`, `C:\texlive\<year>\bin\windows`, MiKTeX's folder). The startup log says which `latexmk` it found. If yours is somewhere else, set `TEX_BIN` to that folder.
 
 ```bash
 npm install
@@ -73,6 +79,7 @@ All settings are environment variables.
 | `COMPILE_TIMEOUT`    | `120`    | Seconds before a compile is stopped.                                                                           |
 | `MAX_UPLOAD_MB`      | `50`     | Largest file that can be uploaded.                                                                             |
 | `ALLOW_SHELL_ESCAPE` | `false`  | Enables `\write18` (needed by `minted`, some `tikz` externalisation) and project `.latexmkrc` files. **Only for trusted users**: it lets documents run commands on the server. |
+| `TEX_BIN`            | *(auto)* | Folder containing `latexmk`, if Quire can't find your TeX installation by itself (not needed with Docker). |
 | `TRUST_PROXY`        | `false`  | Set to `true` behind a reverse proxy (nginx, Caddy, Traefik) so HTTPS and client IPs are detected correctly.   |
 
 ### Putting it on the internet
