@@ -25,7 +25,7 @@
 You need [Docker](https://docs.docker.com/get-docker/).
 
 ```bash
-git clone https://github.com/<you>/quire.git
+git clone https://github.com/juangomezcruces/Quire.git quire
 cd quire
 docker compose up -d --build
 ```
