@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Sign in · Quire</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/styles.css" />
+    <script>
+      try {
+        var t = (JSON.parse(localStorage.getItem('quire:prefs') || '{}').theme) || 'system';
+        var dark = t === 'dark' || (t === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <main class="login">
+      <form class="login-card" id="form">
+        <div class="brand"><img src="/favicon.svg" alt="" width="28" height="28" /><span>Quire</span></div>
+        <p class="muted">This editor is password protected.</p>
+        <label class="field">
+          <span>Password</span>
+          <input class="input" type="password" name="password" autocomplete="current-password" required autofocus />
+        </label>
+        <p class="login-error" id="error" role="alert"></p>
+        <button class="btn primary block" type="submit">Sign in</button>
+      </form>
+    </main>
+    <script>
+      document.getElementById('form').addEventListener('submit', async function (e) {
+        e.preventDefault();
+        var err = document.getElementById('error');
+        err.textContent = '';
+        var res = await fetch('/api/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ password: e.target.password.value }),
+        });
+        if (res.ok) location.href = '/';
+        else err.textContent = (await res.json().catch(function () { return {}; })).error || 'Sign in failed';
+      });
+    </script>
+  </body>
+</html>

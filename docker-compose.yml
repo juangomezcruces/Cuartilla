@@ -1,0 +1,26 @@
+services:
+  quire:
+    build:
+      context: .
+      args:
+        # "standard" installs the common TeX Live collections (~1.5 GB).
+        # "full" installs everything (~5 GB) so nearly any document compiles.
+        TEXLIVE: standard
+    image: quire:latest
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      # Strongly recommended if the server is reachable by anyone but you.
+      APP_PASSWORD: ${APP_PASSWORD:-}
+      # Seconds before a compile is stopped.
+      COMPILE_TIMEOUT: 120
+      # Maximum size of an uploaded file, in MB.
+      MAX_UPLOAD_MB: 50
+      # Set to true when running behind a reverse proxy that terminates HTTPS.
+      TRUST_PROXY: "false"
+    volumes:
+      - quire-data:/data
+
+volumes:
+  quire-data:
