@@ -4,7 +4,7 @@ import { spawn } from 'node:child_process';
 import { config } from './config.js';
 import { filesDir, getMeta } from './projects.js';
 import { parseLog, parseBlg } from './logParser.js';
-import { HttpError } from './paths.js';
+import { HttpError, cleanRelPath } from './paths.js';
 import { findTool, texPath, INSTALL_HELP } from './tex.js';
 import { extractTitle } from './title.js';
 
@@ -92,7 +92,11 @@ function run(cmd, args, { cwd, env, timeoutMs }) {
   });
 }
 
-export async function compile(id, { clean = false } = {}) {
+/**
+ * Compile the project's main document, or `file` when another standalone document in the
+ * project should be compiled instead.
+ */
+export async function compile(id, { clean = false, file } = {}) {
   return withLock(id, async () => {
     const meta = await getMeta(id);
     const work = compileRoot(id);
@@ -100,7 +104,8 @@ export async function compile(id, { clean = false } = {}) {
     if (clean) await fs.rm(work, { recursive: true, force: true });
     await syncSources(id, work);
 
-    const mainRel = meta.mainFile;
+    const mainRel = file ? cleanRelPath(file) : meta.mainFile;
+    if (file && !/\.tex$/i.test(mainRel)) throw new HttpError(400, `"${mainRel}" is not a .tex document.`);
     const mainFull = path.join(work, mainRel);
     if (!(await fs.stat(mainFull).catch(() => null))) {
       throw new HttpError(400, `Main file "${mainRel}" not found. Choose a main document in the file menu.`);

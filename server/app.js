@@ -158,7 +158,8 @@ export async function createApp() {
   });
 
   api.post('/projects/:id/compile', json, async (req, res) => {
-    res.json(await compiler.compile(pid(req), { clean: Boolean(req.body?.clean) }));
+    const file = typeof req.body?.file === 'string' ? req.body.file : undefined;
+    res.json(await compiler.compile(pid(req), { clean: Boolean(req.body?.clean), file }));
   });
 
   api.delete('/projects/:id/cache', async (req, res) => {

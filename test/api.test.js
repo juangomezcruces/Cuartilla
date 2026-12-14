@@ -148,3 +148,24 @@ test('compiles a document and reports errors', { skip: !hasLatexmk && 'latexmk n
   r = await call('POST', `/projects/${id}/compile`, {});
   assert.notEqual(r.data.status, 'success');
 });
+
+test('compiles another standalone document in the project', { skip: !hasLatexmk && 'latexmk not installed' }, async () => {
+  let r = await call('POST', '/projects', { name: 'Two documents', template: 'article' });
+  const id = r.data.id;
+  const letter = '\\documentclass{article}\n\\title{Cover Letter}\n\\begin{document}\nDear reader.\n\\end{document}\n';
+  await call('PUT', `/projects/${id}/file?path=letter.tex`, letter, { 'Content-Type': 'text/plain' });
+
+  r = await call('POST', `/projects/${id}/compile`, { file: 'letter.tex' });
+  assert.equal(r.data.status, 'success', JSON.stringify(r.data.entries));
+  assert.equal(r.data.mainFile, 'letter.tex');
+  assert.equal(r.data.title, 'Cover Letter');
+
+  // The main document is unchanged and is compiled when no file is given.
+  r = await call('GET', `/projects/${id}`);
+  assert.equal(r.data.mainFile, 'main.tex');
+  r = await call('POST', `/projects/${id}/compile`, {});
+  assert.equal(r.data.mainFile, 'main.tex');
+
+  r = await call('POST', `/projects/${id}/compile`, { file: 'refs.bib' });
+  assert.equal(r.status, 400);
+});

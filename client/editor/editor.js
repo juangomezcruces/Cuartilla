@@ -397,6 +397,15 @@ export async function openEditor(root, id, session) {
     autoTimer = setTimeout(() => compile(), 1200);
   }
 
+  // A .tex file with its own \documentclass is a separate document (a CV next to a cover
+  // letter, say): compile it while it is open. Chapters pulled in with \input fall back to
+  // the main document.
+  function compileTarget() {
+    if (!openPath || openPath === project.mainFile || !/\.tex$/i.test(openPath)) return undefined;
+    const text = view.state.doc.toString().replace(/(^|[^\\])%.*$/gm, '$1');
+    return /\\documentclass\b/.test(text) ? openPath : undefined;
+  }
+
   async function compile({ clean = false } = {}) {
     if (compiling) {
       compileQueued = true;
@@ -408,7 +417,7 @@ export async function openEditor(root, id, session) {
     compileBtn.querySelector('span').textContent = 'Compiling…';
     try {
       await flushAll();
-      const result = await api.compile(id, clean);
+      const result = await api.compile(id, clean, compileTarget());
       lastResult = result;
       await showResult(result, { reload: true });
     } catch (err) {

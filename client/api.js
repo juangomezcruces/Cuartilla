@@ -68,7 +68,7 @@ export const api = {
     return request('POST', `${P(id)}/upload`, { body: fd });
   },
 
-  compile: (id, clean = false) => request('POST', `${P(id)}/compile`, { json: { clean } }),
+  compile: (id, clean = false, file) => request('POST', `${P(id)}/compile`, { json: { clean, file } }),
   clearCache: (id) => request('DELETE', `${P(id)}/cache`),
   pdfUrl: (id, download = false) => `${P(id)}/output/pdf${download ? '?download=1' : `?t=${Date.now()}`}`,
   rawLog: (id) => request('GET', `${P(id)}/output/log`),
