@@ -3,7 +3,7 @@ services:
     build:
       context: .
       args:
-        # "standard" installs the common TeX Live collections (~1.5 GB).
+        # "standard" installs the common TeX Live collections of the current release (~2 GB).
         # "full" installs everything (~5 GB) so nearly any document compiles.
         TEXLIVE: standard
     image: cuartilla:latest

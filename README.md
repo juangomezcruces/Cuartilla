@@ -32,7 +32,7 @@ cd cuartilla
 docker compose up -d --build
 ```
 
-Open <http://localhost:3000>. The first build downloads TeX Live (about 1.5 GB), so it takes a few minutes. Your projects are stored in the `cuartilla-data` Docker volume.
+Open <http://localhost:3000>. The first build downloads the current TeX Live release from CTAN (about 2 GB), so it takes a few minutes. Your projects are stored in the `cuartilla-data` Docker volume.
 
 To require a password, put it in a `.env` file next to `docker-compose.yml` and restart:
 
