@@ -18,7 +18,7 @@
 - **Files**: multi-file projects with folders, drag-and-drop upload, drag to move, rename, delete, image preview, choose the main document, document outline.
 - **Autosave**, plus optional auto-compile on save.
 - **Optional password protection**, compile time limits, and sandboxing that stops documents from reading files outside their project.
-- Works on phones too (editor and PDF become tabs).
+- Works on phones too (files, editor and PDF become tabs).
 
 <img src="docs/mobile.png" alt="Cuartilla on a phone: dashboard, editor and PDF" width="600" />
 

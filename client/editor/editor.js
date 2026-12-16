@@ -52,6 +52,7 @@ export async function openEditor(root, id, session) {
     'div',
     { class: 'segmented', role: 'group', 'aria-label': 'Layout' },
     [
+      ['files', 'Files'],
       ['editor', 'Editor'],
       ['split', 'Split'],
       ['pdf', 'PDF'],
@@ -161,7 +162,10 @@ export async function openEditor(root, id, session) {
   });
 
   const tree = new FileTree(treeHost, {
-    onOpen: (p) => openFile(p),
+    onOpen: (p) => {
+      showEditor();
+      openFile(p);
+    },
     onAction: fileAction,
     onUpload: (fs, dir) => uploadFiles(fs, dir),
     onMove: moveInto,
@@ -178,12 +182,21 @@ export async function openEditor(root, id, session) {
   });
 
   // ---------------------------------------------------------------- layout & splitters
+  // Small screens show one pane at a time, as tabs: files, editor or PDF.
+  const compact = matchMedia('(max-width: 800px)');
   function setLayout(mode) {
-    prefs.set('layout', mode);
-    workspace.dataset.layout = mode;
-    layoutBtns.querySelectorAll('button').forEach((b) => b.classList.toggle('active', b.dataset.mode === mode));
+    if (mode !== 'files') prefs.set('layout', mode);
+    const shown = compact.matches && mode === 'split' ? 'editor' : mode;
+    workspace.dataset.layout = shown;
+    layoutBtns.querySelectorAll('button').forEach((b) => b.classList.toggle('active', b.dataset.mode === shown));
   }
-  setLayout(prefs.get('layout') || (innerWidth < 800 ? 'editor' : 'split'));
+  const restoreLayout = () => setLayout(prefs.get('layout') || 'split');
+  compact.addEventListener('change', restoreLayout);
+  restoreLayout();
+
+  function showEditor() {
+    if (compact.matches) setLayout('editor');
+  }
 
   workspace.style.setProperty('--sidebar-w', `${prefs.get('sidebarWidth') || 240}px`);
   const setFrac = (f) => {
@@ -310,6 +323,7 @@ export async function openEditor(root, id, session) {
   }
 
   async function jumpTo(file, line) {
+    showEditor();
     if (openPath !== file) await openFile(file, { line });
     else goToLine(line);
   }
@@ -485,7 +499,7 @@ export async function openEditor(root, id, session) {
     try {
       const boxes = await api.syncFromCode(id, openPath, line.number, pos - line.from);
       if (!boxes.length) return toast('No matching position in the PDF');
-      if (workspace.dataset.layout === 'editor') setLayout('split');
+      if (workspace.dataset.layout === 'editor') setLayout(compact.matches ? 'pdf' : 'split');
       viewer.highlight(boxes);
     } catch (err) {
       toast(err.message, 'error');
@@ -515,6 +529,7 @@ export async function openEditor(root, id, session) {
     try {
       await api.writeFile(id, path, '');
       await refreshFiles();
+      showEditor();
       openFile(path);
     } catch (err) {
       toast(err.message, 'error');
@@ -824,7 +839,10 @@ export async function openEditor(root, id, session) {
               type: 'button',
               class: `outline-item ${it === current ? 'current' : ''}`,
               style: { paddingLeft: `${10 + (it.level - min) * 12}px` },
-              onclick: () => goToLine(it.line),
+              onclick: () => {
+                showEditor();
+                goToLine(it.line);
+              },
             },
             it.title,
           ),
@@ -906,6 +924,7 @@ export async function openEditor(root, id, session) {
       for (const d of docs.values()) clearTimeout(d.timer);
       window.removeEventListener('beforeunload', beforeUnload);
       document.removeEventListener('keydown', onKey);
+      compact.removeEventListener('change', restoreLayout);
       offPrefs();
       viewer.destroy();
       view.destroy();

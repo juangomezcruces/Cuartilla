@@ -1321,6 +1321,13 @@ table.shortcuts td:first-child {
 
 /* ---------- small screens ---------- */
 
+.segmented button[data-mode='files'] {
+  display: none;
+}
+.segmented button[data-mode='files'] + button {
+  border-left: none;
+}
+
 @media (max-width: 800px) {
   .workspace,
   .workspace[data-layout] {
@@ -1331,18 +1338,47 @@ table.shortcuts td:first-child {
     padding: 0 6px;
   }
   .project-name {
-    max-width: 26vw;
+    max-width: 45vw;
     padding: 4px;
   }
-  .segmented button {
-    padding: 0 8px;
+  /* The Files, Editor and PDF tabs get their own row under the toolbar. */
+  .editor-topbar {
+    flex-wrap: wrap;
+    height: auto;
+    padding: 6px;
   }
-  .workspace[data-layout='split'] .pdf-pane {
-    display: none;
+  .segmented {
+    order: 1;
+    width: 100%;
+    margin: 0;
+  }
+  .segmented button {
+    flex: 1;
+    height: 36px;
+    font-size: 14px;
+  }
+  .segmented button[data-mode='files'] {
+    display: block;
+  }
+  .segmented button[data-mode='files'] + button {
+    border-left: 1px solid var(--border);
   }
   .sidebar,
-  .splitter {
+  .splitter,
+  .workspace[data-layout='files'] .editor-pane,
+  .workspace[data-layout='files'] .pdf-pane {
     display: none;
+  }
+  .workspace[data-layout='files'] .sidebar {
+    display: flex;
+  }
+  .tree-row {
+    height: 44px;
+    font-size: 15px;
+  }
+  .tree-more {
+    opacity: 1;
+    padding: 10px;
   }
   .segmented button[data-mode='split'],
   .save-status,
